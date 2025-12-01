@@ -1,0 +1,193 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+/* --- VARIABLES & RESET --- */
+:root {
+    --neon-pink: #ff00ff;
+    --neon-blue: #00f3ff;
+    --neon-yellow: #f0ff00;
+    --neon-green: #0aff00;
+    --bg-dark: #050011;
+    --panel-bg: rgba(20, 20, 35, 0.9);
+    --text-glow: 0 0 5px currentColor, 0 0 10px currentColor;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; user-select: none; }
+
+body {
+    background-color: var(--bg-dark);
+    color: white;
+    font-family: 'VT323', monospace;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* --- BACKGROUND FX --- */
+.scanlines {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+    background-size: 100% 4px;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.grid-floor {
+    position: fixed; bottom: 0; left: -50%; width: 200%; height: 45vh;
+    background: 
+        linear-gradient(transparent 0%, var(--neon-pink) 2%, transparent 3%),
+        linear-gradient(90deg, transparent 0%, var(--neon-blue) 2%, transparent 3%);
+    background-size: 40px 40px;
+    transform: perspective(300px) rotateX(60deg);
+    animation: moveGrid 4s linear infinite;
+    z-index: -1;
+    box-shadow: 0 -50px 100px var(--bg-dark) inset;
+    opacity: 0.5;
+}
+
+@keyframes moveGrid {
+    0% { transform: perspective(300px) rotateX(60deg) translateY(0); }
+    100% { transform: perspective(300px) rotateX(60deg) translateY(40px); }
+}
+
+/* --- HEADER --- */
+header {
+    margin: 20px 0;
+    text-align: center;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+h1 {
+    font-size: 3.5rem;
+    color: var(--neon-pink);
+    text-shadow: 0 0 20px var(--neon-pink);
+    letter-spacing: 5px;
+}
+.status { color: var(--neon-blue); font-size: 1.2rem; text-shadow: 0 0 10px var(--neon-blue); }
+
+.difficulty-container, .modal-ui div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+select, button {
+    background: var(--panel-bg);
+    color: var(--neon-blue);
+    border: 2px solid var(--neon-blue);
+    padding: 5px 10px;
+    font-family: 'VT323', monospace;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 0 10px var(--neon-blue) inset;
+    transition: 0.3s;
+}
+
+select:hover, button:hover {
+    background: var(--neon-blue);
+    color: var(--bg-dark);
+    box-shadow: 0 0 15px var(--neon-blue);
+}
+
+/* --- GRID SYSTEM --- */
+.arcade-container {
+    width: 95%;
+    max-width: 1400px;
+    padding-bottom: 50px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+    z-index: 5;
+}
+
+.cartridge {
+    background: var(--panel-bg);
+    border: 2px solid #444;
+    height: 180px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.cartridge.active {
+    border-color: var(--neon-blue);
+    box-shadow: 0 0 15px var(--neon-blue);
+}
+
+.cartridge.active:hover {
+    transform: translateY(-5px) scale(1.05);
+    background: #1a1a3a;
+    box-shadow: 0 0 25px var(--neon-pink);
+    border-color: var(--neon-pink);
+}
+
+.cartridge.locked {
+    opacity: 0.5;
+    cursor: not-allowed;
+    filter: grayscale(100%);
+}
+
+.cartridge-icon { font-size: 3rem; margin-bottom: 10px; }
+.cartridge-title { font-size: 1.5rem; text-align: center; color: white; line-height: 1; }
+.cartridge-id { 
+    position: absolute; top: 5px; right: 8px; 
+    font-size: 0.8rem; color: #666; 
+}
+
+/* --- MODAL ENGINE --- */
+#game-modal {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    background: rgba(0,0,0,0.95);
+    z-index: 100;
+    display: none; /* Hidden by default */
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#game-modal.open { display: flex; }
+
+.modal-ui {
+    width: 100%; max-width: 800px;
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 10px; color: var(--neon-blue);
+}
+
+canvas {
+    background: #000;
+    border: 4px solid var(--neon-pink);
+    box-shadow: 0 0 40px var(--neon-pink);
+    image-rendering: pixelated;
+}
+
+#restart-btn {
+    background: var(--neon-green);
+    border-color: var(--neon-green);
+    color: var(--bg-dark);
+}
+#restart-btn:hover {
+     background: var(--bg-dark);
+    color: var(--neon-green);
+}
+
+#close-btn {
+    background: red;
+    border-color: red;
+    color: white;
+}
+#close-btn:hover { background: white; color: red; }
+
+
+#controls-hint {
+    margin-top: 15px; color: #aaa; font-size: 1.2rem;
+}

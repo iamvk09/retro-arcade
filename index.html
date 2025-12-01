@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBERPUNK ARCADE HUB </title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- VISUALS -->
+    <div class="scanlines"></div>
+    <div class="grid-floor"></div>
+
+    <header>
+        <h1>ARCADE HUB </h1>
+        <div class="status">SYSTEM ONLINE // INSERT COIN</div>
+        <div class="difficulty-container">
+            <label for="difficulty">DIFFICULTY:</label>
+            <select id="difficulty">
+                <option value="normal">Normal</option>
+                <option value="fast">Fast</option>
+                <option value="insane">Insane</option>
+            </select>
+        </div>
+    </header>
+
+    <!-- GRID CONTAINER -->
+    <div class="arcade-container" id="grid-root">
+        <!-- JS Generates Cards Here -->
+    </div>
+
+    <!-- GLOBAL GAME MODAL -->
+    <div id="game-modal">
+        <div class="modal-ui">
+            <h2 id="modal-title">GAME TITLE</h2>
+            <div>
+                <button id="restart-btn">RESTART</button>
+                <button class="close-btn" id="close-btn">EXIT [ESC]</button>
+            </div>
+        </div>
+        <canvas id="game-canvas" width="800" height="600"></canvas>
+        <div id="controls-hint">Controls: Arrows to Move</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
